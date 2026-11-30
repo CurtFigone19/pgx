@@ -7,9 +7,12 @@ import (
 	"time"
 )
 
+type DialFunc func(ctx context.Context, network, addr string) (net.Conn, error)
+
 type ConnConfig struct {
 	ConnectTimeout time.Duration
 	Address        string
+	DialFunc       DialFunc
 }
 
 type Config struct {
